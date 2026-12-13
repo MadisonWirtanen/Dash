@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs>
-  <rect width="64" height="64" rx="18" fill="url(#g)"/>
-  <path d="M20 16h13c10.5 0 17 6.1 17 16s-6.5 16-17 16H20V16Zm12.4 24c6 0 9.6-2.7 9.6-8s-3.6-8-9.6-8H28v16h4.4Z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="bg" x1="7" y1="4" x2="59" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#272541"/><stop offset=".58" stop-color="#514A93"/><stop offset="1" stop-color="#7B70D8"/></linearGradient></defs>
+  <rect width="64" height="64" rx="19" fill="url(#bg)"/>
+  <path d="M7 34C7 18 18 7 34 7s26 10 26 26S49 59 33 59 7 50 7 34Z" stroke="#F4B49B" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="2 4" transform="rotate(-18 32 32)"/>
+  <path d="M16 12h15c13 0 21 8 21 20s-8 20-21 20H16V12Zm10 10v20h5c7 0 11-3.5 11-10s-4-10-11-10h-5Z" fill="#FFFDF8" fill-rule="evenodd"/>
+  <path d="m47 8 2.2 4.8L54 15l-4.8 2.2L47 22l-2.2-4.8L40 15l4.8-2.2L47 8Z" fill="#F2A184"/>
 </svg>
