@@ -24,7 +24,7 @@
 
     <header class="hero">
       <div class="brand-wrap">
-        <div class="logo" aria-hidden="true"><span>D</span></div>
+        <div class="logo" aria-hidden="true"><img class="brand-symbol" src="./assets/brand-mark.svg" alt="" /></div>
         <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> YOUR DIGITAL WORKSPACE</div>
           <h1 id="site-title">Dash<span>.</span></h1>
@@ -39,7 +39,7 @@
           <div class="aside-caption">A PLACE FOR EVERYDAY FLOW</div>
         </div>
         <button id="theme-toggle" class="icon-button" type="button" aria-label="切换主题" title="切换主题">
-          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-icon" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -47,7 +47,7 @@
     <section class="toolbar" aria-label="筛选工具">
       <div class="toolbar-top">
         <label class="search-box" for="search-input">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
           <input id="search-input" type="search" placeholder="搜索服务、说明或分类…" autocomplete="off" />
           <kbd>/</kbd>
         </label>
@@ -71,7 +71,7 @@
     <section id="card-grid" class="card-grid" aria-live="polite"></section>
 
     <section id="empty-state" class="empty-state" hidden>
-      <div class="empty-icon">⌕</div>
+      <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div>
       <h3>没有找到匹配的服务</h3>
       <p>换个关键词，或者切回“全部”。</p>
     </section>
