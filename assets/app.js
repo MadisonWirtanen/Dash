@@ -2,21 +2,10 @@
   const config = window.DASH_CONFIG || { links: [] };
   const rawLinks = Array.isArray(config.links) ? config.links : [];
 
-  // Curated for harmonious card layouts: neighboring positions alternate
-  // between cool, warm, vivid, and calm hues instead of using randomness.
   const AUTO_ACCENTS = [
-    '#4f46e5', // indigo
-    '#10b981', // emerald
-    '#f59e0b', // amber
-    '#ec4899', // pink
-    '#0ea5e9', // sky
-    '#8b5cf6', // violet
-    '#14b8a6', // teal
-    '#f97316', // orange
-    '#2563eb', // blue
-    '#e11d48', // rose
-    '#06b6d4', // cyan
-    '#84cc16'  // lime
+    '#6157d9', '#d78b66', '#5b9b8e', '#bd7096',
+    '#6289bb', '#a27a55', '#4d9eac', '#8270c2',
+    '#c27c67', '#668c78', '#8e83bf', '#c39b5e'
   ];
 
   const toCategoryList = value => {
@@ -29,13 +18,12 @@
     )];
   };
 
-  // Assign derived values once from the original list so filtering/searching
-  // never changes a card's color or category membership.
   const links = rawLinks.map((item, index) => ({
     ...item,
     _accent: item.accent || AUTO_ACCENTS[index % AUTO_ACCENTS.length],
     _categories: toCategoryList(item.category)
   }));
+
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const search = $('search-input');
@@ -44,6 +32,7 @@
   const empty = $('empty-state');
   const sectionTitle = $('section-title');
   const resultCount = $('result-count');
+  const collectionLabel = document.querySelector('.section-kicker');
 
   $('site-title').textContent = config.siteTitle || 'Dash';
   $('site-description').textContent = config.description || '';
@@ -53,6 +42,10 @@
   let active = '全部';
   let keyword = '';
   const categories = ['全部', ...new Set(links.flatMap(item => item._categories))];
+
+  if (collectionLabel) {
+    collectionLabel.textContent = `THE COLLECTION / 01—${String(links.length).padStart(2, '0')}`;
+  }
 
   const escapeHtml = (value = '') => String(value)
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -69,7 +62,7 @@
 
   function renderCategories() {
     categoriesEl.innerHTML = categories.map(category =>
-      `<button class="category-button ${category === active ? 'active' : ''}" type="button" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`
+      `<button class="category-button ${category === active ? 'active' : ''}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === active}">${escapeHtml(category)}</button>`
     ).join('');
   }
 
@@ -79,12 +72,13 @@
     resultCount.textContent = `${list.length} 个入口`;
     empty.hidden = list.length !== 0;
 
-    grid.innerHTML = list.map(item => {
+    grid.innerHTML = list.map((item, index) => {
       const accent = item._accent;
       const icon = item.icon || (item.title ? item.title.slice(0, 2).toUpperCase() : '↗');
       const badge = item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : '';
+      const featured = index === 0 && !keyword && active === '全部';
       return `
-        <a class="link-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="--accent:${escapeHtml(accent)}">
+        <a class="link-card ${featured ? 'featured-card' : ''}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="--accent:${escapeHtml(accent)};--delay:${Math.min(index * 35, 280)}ms">
           <div class="card-top">
             <div class="card-icon">${escapeHtml(icon)}</div>
             <div class="card-arrow" aria-hidden="true">↗</div>
@@ -125,8 +119,14 @@
   });
 
   function applyTheme(theme) {
-    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    const dark = theme === 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark');
     else root.removeAttribute('data-theme');
+    const toggle = $('theme-toggle');
+    const icon = toggle.querySelector('.theme-icon');
+    if (icon) icon.textContent = dark ? '☼' : '◐';
+    toggle.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
+    toggle.setAttribute('title', dark ? '切换到浅色主题' : '切换到深色主题');
   }
 
   const saved = localStorage.getItem('dash-theme');
