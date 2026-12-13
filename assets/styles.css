@@ -786,3 +786,130 @@ footer {
   .brand-symbol { width: 38px; height: 38px; }
   .card-icon .service-glyph { width: 21px; height: 21px; }
 }
+
+/* Atelier icon direction — sculpted, layered pictograms with warm highlights */
+.logo::before, .logo::after { display: none !important; }
+.logo {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255,255,255,.13), transparent 46%),
+    linear-gradient(145deg, #25243f 0%, #494581 56%, #746bd0 100%);
+}
+.brand-symbol {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 3px 4px rgba(10, 9, 25, .16));
+}
+.theme-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 0;
+}
+.theme-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+.icon-button:hover .theme-icon svg { transform: rotate(-12deg) scale(1.06); }
+.theme-icon svg { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+
+.card-icon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  min-width: 62px;
+  height: 62px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, var(--line));
+  border-radius: 19px;
+  color: var(--accent);
+  background:
+    radial-gradient(circle at 24% 16%, rgba(255,255,255,.88), transparent 53%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--accent) 11%, #fffdf8),
+      color-mix(in srgb, var(--accent) 18%, #eae5f2));
+  box-shadow:
+    0 8px 18px color-mix(in srgb, var(--accent) 12%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(71,57,89,.045);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.card-icon::after {
+  position: absolute;
+  z-index: -1;
+  top: 5px;
+  right: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 55%, #f3a282);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
+  content: "";
+}
+.service-art {
+  display: block;
+  width: 54px;
+  height: 54px;
+  overflow: visible;
+  --glyph-main: var(--accent);
+  --glyph-deep: color-mix(in srgb, var(--accent) 70%, #272641);
+  --glyph-light: color-mix(in srgb, var(--accent) 24%, #fffdf8);
+  --glyph-soft: color-mix(in srgb, var(--accent) 12%, #fffdf8);
+  --glyph-pop: color-mix(in srgb, var(--accent) 44%, #f3a184);
+  --glyph-shadow: color-mix(in srgb, var(--accent) 17%, transparent);
+  filter: drop-shadow(0 2px 1px rgba(42, 34, 67, .09));
+}
+.link-card:hover .card-icon {
+  transform: translateY(-2px) rotate(-2deg);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  box-shadow:
+    0 12px 24px color-mix(in srgb, var(--accent) 17%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.card-feature .card-icon {
+  width: 76px;
+  min-width: 76px;
+  height: 76px;
+  border-radius: 23px;
+}
+.card-feature .service-art { width: 67px; height: 67px; }
+.card-wide .card-icon { width: 66px; min-width: 66px; height: 66px; border-radius: 20px; }
+.card-wide .service-art { width: 59px; height: 59px; }
+.card-arrow {
+  width: 34px;
+  height: 34px;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--panel-solid) 88%, transparent);
+}
+.card-arrow .arrow-art { width: 20px; height: 20px; }
+.card-feature .card-arrow { width: 39px; height: 39px; }
+.card-feature .card-arrow .arrow-art { width: 23px; height: 23px; }
+.search-box svg, .empty-icon svg {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.empty-icon svg { width: 30px; height: 30px; }
+@media (max-width: 540px) {
+  .brand-symbol { width: 44px; height: 44px; }
+  .card-icon, .card-feature .card-icon, .card-wide .card-icon {
+    width: 54px;
+    min-width: 54px;
+    height: 54px;
+    border-radius: 17px;
+  }
+  .service-art, .card-wide .service-art, .card-feature .service-art {
+    width: 48px;
+    height: 48px;
+  }
+}
