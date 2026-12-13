@@ -8,36 +8,125 @@
     '#c27c67', '#668c78', '#8e83bf', '#c39b5e'
   ];
 
-  // A single 24px outline icon language: rounded joins, consistent stroke,
-  // and no third-party runtime or external icon dependency.
-  const ICON_PATHS = {
-    server: '<rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
-    download: '<path d="M12 3v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4 17.5V20h16v-2.5"/>',
-    gamepad: '<path d="M6.2 8.5h11.6a4 4 0 0 1 3.9 4.9l-.8 3.3a3 3 0 0 1-4.8 1.6L12 15.8l-4.1 2.5a3 3 0 0 1-4.8-1.6l-.8-3.3a4 4 0 0 1 3.9-4.9Z"/><path d="M7.5 11.5v4M5.5 13.5h4M16.5 12.5h.01M18.5 14.5h.01"/>',
-    pen: '<path d="m14.5 5.5 4 4"/><path d="M4 20l4.5-1 10.8-10.8a2.8 2.8 0 0 0-4-4L4.5 15 4 20Z"/><path d="M13.5 6.5 17.5 10.5"/>',
-    folder: '<path d="M3 7.5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8.8a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 18.3V7.5Z"/><path d="M3.5 10h17"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9S14.2 18.6 12 21c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/>',
-    signature: '<path d="M4 16.5c1.5-2 2.8-3 4-3 1.4 0 1.6 3 2.9 3 1 0 1.5-1.2 2.3-3.1l1.5-3.5c.5-1.2 1-1.8 1.7-1.8.9 0 1.1 1.2.9 2.5l-.8 5.4c-.2 1.5.2 2.4 1.1 2.4.8 0 1.6-.7 2.4-1.8"/><path d="M3 21h18"/>',
-    network: '<rect x="8" y="3" width="8" height="5" rx="1.5"/><rect x="2.5" y="16" width="7" height="5" rx="1.5"/><rect x="14.5" y="16" width="7" height="5" rx="1.5"/><path d="M12 8v4M6 16v-2h12v2M18 14v2"/>',
-    video: '<rect x="3" y="5.5" width="13" height="13" rx="2.2"/><path d="m16 10 5-3v10l-5-3"/><path d="m8 9 4 3-4 3V9Z"/>',
-    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/><path d="M10 10h4v4h-4z"/>',
-    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/>',
-    arrow: '<path d="M7 17 17 7M7.5 7H17v9.5"/>',
-    search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>'
+  // Bespoke duotone emblems: sculptural shapes and small highlights,
+  // rather than generic outline pictograms.
+  const ART = {
+    server: `
+      <ellipse cx="32" cy="54" rx="19" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="M15 15.5 32 8l17 7.5-17 8-17-8Z" fill="var(--glyph-light)"/>
+      <path d="m15 15.5 17 8v10l-17-8v-10Z" fill="var(--glyph-main)"/>
+      <path d="m32 23.5 17-8v10l-17 8v-10Z" fill="var(--glyph-deep)"/>
+      <path d="m15 29 17 8 17-8v10l-17 8-17-8V29Z" fill="var(--glyph-soft)"/>
+      <path d="m15 39 17 8 17-8v7.5L32 55l-17-8.5V39Z" fill="var(--glyph-main)"/>
+      <path d="m32 47 17-8v7.5L32 55v-8Z" fill="var(--glyph-deep)"/>
+      <circle cx="21" cy="20.5" r="1.6" fill="#fff" opacity=".9"/>
+      <circle cx="21" cy="34" r="1.6" fill="#fff" opacity=".9"/>
+      <path d="m27 21.5 8 3.8" stroke="#fff" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+    `,
+    download: `
+      <ellipse cx="32" cy="54" rx="18" ry="4" fill="var(--glyph-shadow)"/>
+      <circle cx="32" cy="28" r="20" fill="var(--glyph-soft)"/>
+      <circle cx="32" cy="28" r="15" fill="var(--glyph-light)"/>
+      <path d="M32 14v23m-9-9 9 9 9-9" stroke="var(--glyph-main)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 43h38l-4 10H17l-4-10Z" fill="var(--glyph-deep)"/>
+      <path d="M19 43h26l-2 5H21l-2-5Z" fill="var(--glyph-main)"/>
+      <path d="M23 48h18" stroke="#fff" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="49" cy="15" r="3" fill="var(--glyph-pop)"/>
+    `,
+    game: `
+      <ellipse cx="32" cy="54" rx="19" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="M13 17.5a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5v-25Z" fill="var(--glyph-deep)"/>
+      <path d="M18 17h28a3 3 0 0 1 3 3v20H15V20a3 3 0 0 1 3-3Z" fill="var(--glyph-light)"/>
+      <path d="M19 21h26v15H19V21Z" fill="#272641" opacity=".92"/>
+      <path d="M25 26h4v4h-4zM31 30h4v4h-4zM37 24h4v4h-4z" fill="var(--glyph-pop)"/>
+      <path d="M22 42h20" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 51v-4m-2 2h4" stroke="var(--glyph-main)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="43" cy="50" r="2" fill="var(--glyph-pop)"/>
+    `,
+    pen: `
+      <ellipse cx="31" cy="54" rx="17" ry="3.5" fill="var(--glyph-shadow)"/>
+      <path d="M17 11h24l7 7v29a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4Z" fill="var(--glyph-soft)"/>
+      <path d="M41 11v9h7" fill="var(--glyph-light)"/>
+      <path d="M21 25h19M21 31h12" stroke="var(--glyph-deep)" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+      <path d="m29 43 3-10 15-15a4 4 0 0 1 6 6L38 39l-9 4Z" fill="var(--glyph-main)"/>
+      <path d="m32 33 6 6" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
+      <path d="m29 43 5-2-3-3-2 5Z" fill="var(--glyph-deep)"/>
+      <circle cx="18" cy="18" r="2" fill="var(--glyph-pop)"/>
+    `,
+    folder: `
+      <ellipse cx="32" cy="54" rx="19" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="M12 19a5 5 0 0 1 5-5h11l5 6h14a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V19Z" fill="var(--glyph-deep)"/>
+      <path d="M16 22h32a3 3 0 0 1 3 3v16a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V25a3 3 0 0 1 3-3Z" fill="var(--glyph-main)"/>
+      <path d="M17 26h30v15H17V26Z" fill="var(--glyph-light)"/>
+      <path d="M22 31h15M22 36h20" stroke="var(--glyph-deep)" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+      <path d="M43 10v7m-3.5-3.5h7" stroke="var(--glyph-pop)" stroke-width="2.5" stroke-linecap="round"/>
+    `,
+    globe: `
+      <ellipse cx="32" cy="53" rx="18" ry="4" fill="var(--glyph-shadow)"/>
+      <circle cx="31" cy="30" r="20" fill="var(--glyph-soft)"/>
+      <circle cx="31" cy="30" r="15.5" fill="var(--glyph-main)"/>
+      <path d="M16 29.5c7-5 22-5 30 0M19 38c7-3.5 19-3.5 25 0M20 21c6 4 15 4 22 0" stroke="#fff" stroke-opacity=".74" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M31 14c-7 9-7 23 0 32M31 14c7 9 7 23 0 32" stroke="var(--glyph-deep)" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/>
+      <path d="M45 12c4 2 7 6 8 10" stroke="var(--glyph-pop)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="51" cy="10" r="3" fill="var(--glyph-pop)"/>
+    `,
+    chip: `
+      <ellipse cx="32" cy="54" rx="17" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="M22 9h20a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z" fill="var(--glyph-deep)"/>
+      <rect x="21" y="14" width="22" height="25" rx="4" fill="var(--glyph-main)"/>
+      <rect x="26" y="19" width="12" height="15" rx="2" fill="var(--glyph-light)"/>
+      <path d="M29 22h6v9h-6z" fill="var(--glyph-deep)"/>
+      <path d="M12 18h5m-5 9h5m-5 9h5m30-18h5m-5 9h5m-5 9h5M25 4v5m7-5v5m7-5v5M25 44v5m7-5v5m7-5v5" stroke="var(--glyph-pop)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="32" cy="26.5" r="2" fill="var(--glyph-pop)"/>
+    `,
+    signature: `
+      <path d="M14 17h33a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V21a4 4 0 0 1 1-4Z" fill="var(--glyph-soft)"/>
+      <path d="M19 27h22M19 32h12" stroke="var(--glyph-main)" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 40c5-7 8-8 10-5s3 6 5 5c3-1 6-13 10-13 3 0 1 10 4 11 2 1 4-2 6-4" stroke="var(--glyph-deep)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M17 44c8 1 15 1 24-2" stroke="var(--glyph-main)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="m47 10 2.4 5.6L55 18l-5.6 2.4L47 26l-2.4-5.6L39 18l5.6-2.4L47 10Z" fill="var(--glyph-pop)"/>
+    `,
+    network: `
+      <ellipse cx="32" cy="54" rx="18" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="M32 18 17 42m15-24 16 24M17 42h31" stroke="var(--glyph-main)" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 18c7 7 10 15 0 24" stroke="var(--glyph-pop)" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="32" cy="16" r="8" fill="var(--glyph-deep)"/>
+      <circle cx="16" cy="44" r="8" fill="var(--glyph-main)"/>
+      <circle cx="49" cy="44" r="8" fill="var(--glyph-light)"/>
+      <circle cx="32" cy="16" r="3" fill="#fff"/>
+      <circle cx="16" cy="44" r="3" fill="#fff"/>
+      <circle cx="49" cy="44" r="3" fill="var(--glyph-deep)"/>
+    `,
+    video: `
+      <ellipse cx="32" cy="54" rx="19" ry="4" fill="var(--glyph-shadow)"/>
+      <rect x="10" y="13" width="44" height="35" rx="8" fill="var(--glyph-deep)"/>
+      <rect x="15" y="18" width="34" height="25" rx="4" fill="var(--glyph-light)"/>
+      <path d="m28 24 12 6.5L28 37V24Z" fill="var(--glyph-deep)"/>
+      <path d="M18 10h28" stroke="var(--glyph-pop)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M19 49h26" stroke="var(--glyph-main)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="19" cy="52" r="2" fill="var(--glyph-pop)"/>
+      <circle cx="45" cy="52" r="2" fill="var(--glyph-pop)"/>
+    `,
+    layers: `
+      <ellipse cx="32" cy="54" rx="18" ry="4" fill="var(--glyph-shadow)"/>
+      <path d="m32 9 20 11-20 11-20-11L32 9Z" fill="var(--glyph-light)"/>
+      <path d="m12 20 20 11v10L12 30V20Z" fill="var(--glyph-main)"/>
+      <path d="m32 31 20-11v10L32 41V31Z" fill="var(--glyph-deep)"/>
+      <path d="m12 36 20 11 20-11" stroke="var(--glyph-pop)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m16 44 16 9 16-9" stroke="var(--glyph-main)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    `
   };
 
   const SERVICE_ICON_BY_TITLE = {
     '1panel-local': 'server',
     'qbittorrent': 'download',
-    'dosgame': 'gamepad',
+    'dosgame': 'game',
     '1panel-colocrossing': 'server',
     'qexo': 'pen',
     'openlist': 'folder',
     'cdndash': 'globe',
     '1panel-oracle': 'server',
-    '1panel-oracle-amd': 'cpu',
+    '1panel-oracle-amd': 'chip',
     'workbuddy-sign': 'signature',
     'workbuddy': 'network',
     'biliup': 'video'
@@ -80,24 +169,33 @@
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 
-  function iconSvg(name, className = '') {
-    const path = ICON_PATHS[name] || ICON_PATHS.layers;
-    return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
-  }
-
   function serviceIcon(item) {
     const key = String(item.title || '').trim().toLowerCase();
     if (SERVICE_ICON_BY_TITLE[key]) return SERVICE_ICON_BY_TITLE[key];
     const categories = item._categories || [];
     if (categories.includes('服务器')) return 'server';
     if (categories.includes('下载')) return 'download';
-    if (categories.includes('游戏')) return 'gamepad';
+    if (categories.includes('游戏')) return 'game';
     if (categories.includes('博客')) return 'pen';
     if (categories.includes('存储')) return 'folder';
     if (categories.includes('CDN')) return 'globe';
     if (categories.includes('影音')) return 'video';
     if (categories.includes('工具')) return 'layers';
     return 'layers';
+  }
+
+  function artSvg(name, className = '') {
+    const art = ART[name] || ART.layers;
+    return `<svg class="${className}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${art}</svg>`;
+  }
+
+  function utilityIcon(name, className = '') {
+    const symbols = {
+      moon: '<path d="M43 10a23 23 0 1 0 11 42A25 25 0 0 1 43 10Z" fill="currentColor"/><path d="M18 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="#E9A17E"/>',
+      sun: '<circle cx="32" cy="32" r="10" fill="currentColor"/><path d="M32 7v7m0 36v7M7 32h7m36 0h7M14.3 14.3l5 5m25.4 25.4 5 5m0-35.4-5 5M19.3 44.7l-5 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+      arrow: '<path d="M18 46 46 18M21 18h25v25" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    return `<svg class="${className}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${symbols[name] || symbols.arrow}</svg>`;
   }
 
   function filteredLinks() {
@@ -118,8 +216,8 @@
   function cardMarkup(item, position, variant = '') {
     const accent = item._accent;
     const badge = item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : '';
-    const icon = iconSvg(serviceIcon(item), 'service-glyph');
-    const arrow = iconSvg('arrow', 'arrow-glyph');
+    const icon = artSvg(serviceIcon(item), 'service-art');
+    const arrow = utilityIcon('arrow', 'arrow-art');
     return `
       <a class="link-card ${variant}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="--accent:${escapeHtml(accent)};--delay:${Math.min(position * 38, 300)}ms">
         <div class="card-top">
@@ -206,7 +304,7 @@
     else root.removeAttribute('data-theme');
     const toggle = $('theme-toggle');
     const icon = toggle.querySelector('.theme-icon');
-    if (icon) icon.innerHTML = iconSvg(dark ? 'sun' : 'moon');
+    if (icon) icon.innerHTML = utilityIcon(dark ? 'sun' : 'moon', 'theme-art');
     toggle.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
     toggle.setAttribute('title', dark ? '切换到浅色主题' : '切换到深色主题');
   }
