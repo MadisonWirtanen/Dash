@@ -717,3 +717,72 @@ footer {
   .card-feature .card-icon { min-width: 43px; height: 43px; border-radius: 13px; font-size: 13px; }
   .card-feature .card-arrow { width: 31px; height: 31px; font-size: 15px; }
 }
+
+
+/* Unified icon system — one rounded outline language across the interface */
+.logo::before, .logo::after { display: none; }
+.logo { padding: 0; }
+.brand-symbol {
+  display: block;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .08));
+}
+.theme-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0;
+}
+.theme-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.card-icon {
+  min-width: 47px;
+  padding: 0;
+}
+.card-icon .service-glyph {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+.card-feature .card-icon .service-glyph {
+  width: 28px;
+  height: 28px;
+}
+.card-wide .card-icon .service-glyph {
+  width: 25px;
+  height: 25px;
+}
+.card-arrow {
+  font-size: 0;
+}
+.card-arrow .arrow-glyph {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+.card-feature .card-arrow .arrow-glyph {
+  width: 18px;
+  height: 18px;
+}
+.empty-icon {
+  display: flex;
+  justify-content: center;
+}
+.empty-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 540px) {
+  .brand-symbol { width: 38px; height: 38px; }
+  .card-icon .service-glyph { width: 21px; height: 21px; }
+}
